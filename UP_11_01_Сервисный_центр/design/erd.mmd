@@ -1,0 +1,52 @@
+erDiagram
+    clients ||--o{ devices : owns
+    devices ||--o{ repair_orders : has
+    employees ||--o{ repair_orders : handles
+    repair_orders ||--|{ order_services : contains
+    services ||--o{ order_services : included_in
+
+    clients {
+        bigint client_id PK
+        varchar full_name
+        varchar phone UK
+        varchar email UK
+        date created_at
+    }
+    devices {
+        bigint device_id PK
+        bigint client_id FK
+        varchar device_type
+        varchar brand
+        varchar model
+        varchar serial_number UK
+    }
+    employees {
+        bigint employee_id PK
+        varchar full_name
+        varchar position
+        varchar phone UK
+        date hired_at
+    }
+    services {
+        bigint service_id PK
+        varchar service_name UK
+        text description
+        numeric current_price
+    }
+    repair_orders {
+        bigint order_id PK
+        bigint device_id FK
+        bigint employee_id FK
+        date created_at
+        date planned_end_date
+        date completed_at
+        varchar status
+        text problem_description
+    }
+    order_services {
+        bigint order_service_id PK
+        bigint order_id FK
+        bigint service_id FK
+        integer quantity
+        numeric unit_price
+    }
